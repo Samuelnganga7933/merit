@@ -20,7 +20,7 @@
     "@astrojs/sitemap": "3.7.7",
     "astro": "5.18.2",
     "nodemailer": "10.6.4",
-    "@astrojs/vercel": "7.0.1"
+    "@astrojs/vercel": "8.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
