@@ -4,8 +4,7 @@
   "outputDirectory": ".",
   "functions": {
     "api/contact": {
-      "runtime": "node18",
-      "timeout": 30
+      "runtime": "node18"
     }
   },
   "headers": [
@@ -17,6 +16,12 @@
           "value": "nosniff"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/$1"
     }
   ]
 }
