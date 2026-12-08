@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Merit — your legal operations department. A bespoke website for outsourced legal operations, case management and technology support.",
+  "description": "Merit \u2014 your legal operations department. A bespoke website for outsourced legal operations, case management and technology support.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -17,10 +17,10 @@
     "node": ">=20.11.0"
   },
   "dependencies": {
-    "@astrojs/node": "9.5.5",
     "@astrojs/sitemap": "3.7.7",
     "astro": "5.18.2",
-    "nodemailer": "10.6.4"
+    "nodemailer": "10.6.4",
+    "@astrojs/vercel": "7.0.1"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
