@@ -4,7 +4,7 @@
   "outputDirectory": ".",
   "functions": {
     "api/contact": {
-      "runtime": "node20"
+      "runtime": "node@20"
     }
   },
   "headers": [
