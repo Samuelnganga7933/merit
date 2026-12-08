@@ -140,3 +140,5 @@ node scripts/shot.mjs http://localhost:4321/contact /tmp/merit-contact.png
 ```
 
 `scripts/og.mjs` regenerates `public/og-image.png` at 1200×630.
+
+<!-- deployment trigger -->
