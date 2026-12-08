@@ -1,8 +1,11 @@
 {
   "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".",
   "functions": {
     "api/contact": {
-      "runtime": "node18"
+      "runtime": "node18",
+      "timeout": 30
     }
   },
   "headers": [
@@ -12,18 +15,8 @@
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
         }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/$1"
     }
   ]
 }
