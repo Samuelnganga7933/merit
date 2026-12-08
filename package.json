@@ -14,7 +14,7 @@
     "links": "node scripts/check-links.mjs"
   },
   "engines": {
-    "node": ">=20.11.0"
+    "node": "22.x"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
