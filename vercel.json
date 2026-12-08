@@ -2,11 +2,6 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": ".",
-  "functions": {
-    "api/contact": {
-      "runtime": "node@20"
-    }
-  },
   "headers": [
     {
       "source": "/(.*)",
