@@ -3,7 +3,7 @@ import node from "@astrojs/node";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://mericloud.tech",
+  site: "https://merit.mericloud.tech",
   output: "server",
   adapter: node({ mode: "standalone" }),
   integrations: [
