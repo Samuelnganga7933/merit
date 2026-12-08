@@ -1,0 +1,92 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  image = "/og-image.png",
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL(image, site.url).href;
+const fullTitle = title === site.tagline ? `${site.name} — ${site.tagline}` : `${title} — ${site.name}`;
+
+const organisation = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${site.url}/#organisation`,
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  slogan: site.tagline,
+  description: site.description,
+  areaServed: {
+    "@type": "Country",
+    name: site.areaServed,
+  },
+  knowsAbout: [
+    "Outsourced legal operations",
+    "Legal case management support",
+    "Law firm administration",
+    "Legal document management",
+    "Contract administration",
+    "Legal technology support",
+    "Legal workflow automation",
+    "Legal process improvement",
+  ],
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  url: site.url,
+  name: site.name,
+  description: site.description,
+  publisher: { "@id": `${site.url}/#organisation` },
+  inLanguage: "en-GB",
+};
+
+const pageSchema = jsonLd
+  ? Array.isArray(jsonLd)
+    ? jsonLd
+    : [jsonLd]
+  : [];
+
+const schemas = [organisation, website, ...pageSchema];
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Merit — your legal operations department." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{schemas.map((schema) => (
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(schema).replace(/</g, "\\u003c")}
+  />
+))}

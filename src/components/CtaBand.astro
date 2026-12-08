@@ -1,0 +1,48 @@
+---
+import Button from "./Button.astro";
+import { site } from "../data/site";
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text: string;
+  action?: string;
+  href?: string;
+  secondary?: { label: string; href: string };
+}
+
+const {
+  eyebrow = "Next step",
+  title,
+  text,
+  action = "Discuss your requirements",
+  href = "/contact",
+  secondary,
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-band__inner">
+      <div data-reveal>
+        <p class="eyebrow eyebrow--brass">{eyebrow}</p>
+        <h2 style="margin-top: 22px">{title}</h2>
+        <p style="margin-top: 22px; max-width: 52ch">{text}</p>
+        {
+          secondary && (
+            <a class="link link--light" href={secondary.href} style="margin-top: 26px">
+              {secondary.label}
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </a>
+          )
+        }
+      </div>
+      <div class="cta-band__actions" data-reveal style="--reveal-delay: 90ms">
+        <Button href={href} variant="brass">{action}</Button>
+        <a class="cta-band__email" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </div>
+</section>

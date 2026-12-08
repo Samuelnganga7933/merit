@@ -1,0 +1,177 @@
+---
+export const prerender = true;
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import { services, site } from "../data/site";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you are looking for is not here. Return to the Merit homepage or contact us."
+  noindex
+>
+  <section class="notfound">
+    <div class="wrap">
+      <div class="notfound__top">
+        <span class="notfound__code" aria-hidden="true">404</span>
+        <div class="notfound__copy">
+          <p class="eyebrow">Page not found</p>
+          <h1>This page is not here.</h1>
+          <p class="lead">
+            The address may have changed, or the link may be incomplete. You can
+            return to the homepage, browse our services or start a conversation.
+          </p>
+          <div class="notfound__actions">
+            <Button href="/">Return home</Button>
+            <a class="link" href="/contact">Contact Merit</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="notfound__links">
+        <p class="mono-label">Where to go next</p>
+        <div class="notfound__grid">
+          <a href="/services">
+            <span>All services</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/how-we-work">
+            <span>How we work</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/about">
+            <span>About Merit</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/contact">
+            <span>Contact</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          {services.slice(0, 2).map((service) => (
+            <a href={`/services/${service.slug}`}>
+              <span>{service.navTitle}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <p class="notfound__email small">
+        Still stuck? Email <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding: clamp(70px, 10vw, 140px) 0 clamp(80px, 10vw, 150px);
+  }
+
+  .notfound__top {
+    display: grid;
+    grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
+    gap: clamp(30px, 7vw, 100px);
+    align-items: start;
+    padding-bottom: clamp(50px, 7vw, 90px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .notfound__code {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 18vw, 15rem);
+    font-weight: 500;
+    line-height: 0.75;
+    letter-spacing: -0.08em;
+    color: var(--teal);
+  }
+
+  .notfound__copy h1 {
+    margin-top: 20px;
+    max-width: 13ch;
+  }
+
+  .notfound__copy .lead {
+    margin-top: 24px;
+    max-width: 48ch;
+  }
+
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 30px;
+    margin-top: 34px;
+  }
+
+  .notfound__links {
+    display: grid;
+    grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
+    gap: clamp(30px, 7vw, 100px);
+    padding-top: clamp(40px, 5vw, 60px);
+  }
+
+  .notfound__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .notfound__grid a {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+
+  .notfound__grid a:nth-child(odd) {
+    padding-right: 24px;
+  }
+
+  .notfound__grid a:nth-child(even) {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+
+  .notfound__grid a span:last-child {
+    color: var(--brass-ink);
+  }
+
+  .notfound__email {
+    margin-top: 44px;
+    color: var(--muted-text);
+  }
+
+  .notfound__email a {
+    color: var(--teal);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  @media (max-width: 820px) {
+    .notfound__top,
+    .notfound__links {
+      grid-template-columns: 1fr;
+    }
+
+    .notfound__code {
+      font-size: clamp(6rem, 30vw, 11rem);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .notfound__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .notfound__grid a:nth-child(odd),
+    .notfound__grid a:nth-child(even) {
+      padding-left: 0;
+      padding-right: 0;
+      border-left: 0;
+    }
+  }
+</style>

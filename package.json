@@ -1,0 +1,32 @@
+{
+  "name": "merit-legal-operations",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Merit — your legal operations department. A bespoke website for outsourced legal operations, case management and technology support.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "node ./dist/server/entry.mjs",
+    "start": "node ./dist/server/entry.mjs",
+    "check": "astro check",
+    "verify": "astro check && astro build",
+    "links": "node scripts/check-links.mjs"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "dependencies": {
+    "@astrojs/node": "9.5.5",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "5.18.2",
+    "nodemailer": "10.6.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/nodemailer": "7.0.4",
+    "lightningcss": "^1.33.0",
+    "puppeteer-core": "^26.0.0",
+    "typescript": "5.9.3"
+  }
+}

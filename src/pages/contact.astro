@@ -1,0 +1,420 @@
+---
+export const prerender = true;
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactGame from "../components/ContactGame.astro";
+import Button from "../components/Button.astro";
+import { services, site } from "../data/site";
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Merit",
+  description:
+    "Contact Merit to discuss outsourced legal operations, case management, commercial support or legal technology.",
+  url: `${site.url}/contact`,
+  isPartOf: { "@id": `${site.url}/#website` },
+  about: { "@id": `${site.url}/#organisation` },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Contact", item: `${site.url}/contact` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Contact"
+  description="Start a conversation with Merit about your legal operations. Tell us what is creating friction and we will tell you how we can help."
+  jsonLd={[pageSchema, breadcrumbSchema]}
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Start a conversation."
+    lead="Tell us what is creating friction in your legal operation — a growing matter load, documents that are hard to control, a system that does not fit, or a process that depends on memory."
+    meta={[
+      { term: "Email", value: site.email },
+      { term: "Coverage", value: "United Kingdom" },
+      { term: "Enquiry", value: "No obligation" },
+    ]}
+    breadcrumbs={[{ label: "Contact" }]}
+  />
+
+  <ContactGame />
+
+  <section class="section section--white contact" id="enquiry">
+    <div class="wrap">
+      <div class="contact__grid">
+        <div class="contact__form-col">
+          <div class="contact__form-head" data-contact-intro>
+            <p class="eyebrow" data-reveal>Enquiry form</p>
+            <h2 data-reveal>Tell us what is creating friction.</h2>
+            <p class="small" data-reveal>
+              Fields marked <span aria-hidden="true">*</span> are required. Please
+              do not include confidential, privileged or client-identifying
+              documents.
+            </p>
+          </div>
+
+          <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
+
+          <form
+            class="form contact__form"
+            action="/api/contact"
+            method="post"
+            novalidate
+            data-contact-form
+          >
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full name <span aria-hidden="true">*</span></label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="120"
+                  required
+                />
+                <p class="field__error" id="error-name" data-error-for="name" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="organisation">Organisation</label>
+                <input
+                  id="organisation"
+                  name="organisation"
+                  type="text"
+                  autocomplete="organization"
+                  maxlength="160"
+                />
+              </div>
+
+              <div class="field">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="200"
+                  required
+                />
+                <p class="field__error" id="error-email" data-error-for="email" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="phone">Telephone</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  maxlength="40"
+                />
+              </div>
+
+              <div class="field">
+                <label for="organisationType">Organisation type <span aria-hidden="true">*</span></label>
+                <select id="organisationType" name="organisationType" required>
+                  <option value="">Select one</option>
+                  <option value="Law firm">Law firm</option>
+                  <option value="Business">Business</option>
+                  <option value="Other">Other</option>
+                </select>
+                <p class="field__error" id="error-organisationType" data-error-for="organisationType" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="service">Service interest</label>
+                <select id="service" name="service">
+                  <option value="">Not sure yet</option>
+                  {services.map((service) => <option value={service.title}>{service.title}</option>)}
+                </select>
+              </div>
+
+              <div class="field field--full">
+                <label for="message">What is creating friction? <span aria-hidden="true">*</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  maxlength="4000"
+                  required
+                  placeholder="Describe the work, the current process and what you would like to change."
+                ></textarea>
+                <p class="field__help">
+                  A few sentences are enough to start. Please keep it
+                  non-confidential.
+                </p>
+                <p class="field__error" id="error-message" data-error-for="message" hidden></p>
+              </div>
+
+              <div class="field field--check field--full">
+                <input id="consent" name="consent" type="checkbox" value="yes" required />
+                <div>
+                  <label for="consent">
+                    I agree to Merit using the details I have provided to respond
+                    to my enquiry. See the
+                    <a href="/privacy">privacy policy</a>.
+                    <span aria-hidden="true">*</span>
+                  </label>
+                  <p class="field__error" id="error-consent" data-error-for="consent" hidden></p>
+                </div>
+              </div>
+
+              <div class="honeypot" aria-hidden="true">
+                <label for="merit_hp">Website</label>
+                <input id="merit_hp" name="merit_hp" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="contact__submit">
+              <Button type="submit">Send enquiry</Button>
+              <p class="small">
+                Your details are used to respond to this enquiry. We will not
+                add you to a marketing list.
+              </p>
+            </div>
+          </form>
+
+          <noscript>
+            <p class="form-status form-status--error" style="margin-top: 24px">
+              This form works best with JavaScript enabled. You can also email
+              <a href={`mailto:${site.email}`}>{site.email}</a> directly.
+            </p>
+          </noscript>
+
+          <div class="contact-success" data-contact-success tabindex="-1" hidden>
+            <p class="eyebrow">Enquiry received</p>
+            <h2>Thank you. Your enquiry is with us.</h2>
+            <p>
+              Your reference is <strong data-contact-reference></strong>. We will
+              reply by email.
+            </p>
+            <p class="small">
+              Please do not send confidential or privileged documents until we
+              have agreed how they should be handled.
+            </p>
+            <button class="link contact-success__again" type="button" data-contact-again>
+              Send another enquiry
+            </button>
+          </div>
+        </div>
+
+        <aside class="contact__aside">
+          <div class="contact__block" data-reveal>
+            <p class="mono-label">Direct email</p>
+            <a class="contact__email" href={`mailto:${site.email}`}>{site.email}</a>
+            <p class="small">
+              Use email if you prefer not to use the form, or if you need to
+              share something that requires a different route.
+            </p>
+          </div>
+
+          <div class="contact__block" data-reveal>
+            <p class="mono-label">What to include</p>
+            <ul class="check-list contact__list">
+              <li>The work that is creating friction.</li>
+              <li>The type of organisation and team involved.</li>
+              <li>Any systems or processes already in place.</li>
+              <li>What a good outcome would look like.</li>
+            </ul>
+          </div>
+
+          <div class="note contact__note" data-reveal>
+            <p class="mono-label">Please note</p>
+            <p>
+              Do not send confidential, privileged or client-identifying
+              documents through this form. An enquiry does not create a
+              solicitor–client relationship or any professional engagement.
+            </p>
+          </div>
+
+          <div class="contact__block" data-reveal>
+            <p class="mono-label">What happens next</p>
+            <p class="small">
+              We will review your enquiry and reply by email. If the matter
+              needs a conversation, we will suggest a time and an agenda.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/contact.js";
+</script>
+
+<style>
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: start;
+  }
+
+  .contact__form-head {
+    margin-bottom: 34px;
+  }
+
+  .contact__form-head h2 {
+    margin-top: 20px;
+    max-width: 17ch;
+  }
+
+  .contact__form-head .small {
+    margin-top: 16px;
+    max-width: 54ch;
+    color: var(--muted-text);
+  }
+
+  .contact__form {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 30px;
+  }
+
+  .contact__submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+  }
+
+  .contact__submit .small {
+    max-width: 38ch;
+    color: var(--muted-text);
+    font-size: 0.74rem;
+    line-height: 1.55;
+  }
+
+  .contact .form-status {
+    margin-bottom: 24px;
+  }
+
+  .contact__aside {
+    display: grid;
+    gap: 32px;
+    padding-left: clamp(24px, 4vw, 46px);
+    border-left: 1px solid var(--line);
+  }
+
+  .contact__block .mono-label {
+    margin-bottom: 10px;
+  }
+
+  .contact__email {
+    display: inline-block;
+    color: var(--teal);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 4px;
+    transition: border-color 0.3s var(--ease);
+  }
+
+  .contact__email:hover {
+    border-color: var(--brass);
+  }
+
+  .contact__block .small,
+  .contact__note p:last-child {
+    margin-top: 12px;
+    max-width: 34ch;
+    color: var(--muted-text);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .contact__list {
+    border-top: 0;
+  }
+
+  .contact__list li {
+    padding-top: 11px;
+    padding-bottom: 11px;
+    font-size: 0.86rem;
+  }
+
+  .contact__list li::before {
+    top: 18px;
+  }
+
+  .contact__note {
+    padding: 22px 24px 24px;
+    background: var(--bg);
+  }
+
+  .contact__note .mono-label {
+    color: var(--brass-ink);
+  }
+
+  .contact-success {
+    max-width: 54ch;
+    scroll-margin-top: calc(var(--header-h) + 28px);
+    border-top: 2px solid var(--brass);
+    padding-top: 28px;
+  }
+
+  .contact-success h2 {
+    margin-top: 18px;
+    max-width: 16ch;
+  }
+
+  .contact-success > p:not(.eyebrow):not(.small) {
+    margin-top: 18px;
+    color: var(--body);
+  }
+
+  .contact-success .small {
+    margin-top: 14px;
+    color: var(--muted-text);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .contact-success__again {
+    margin-top: 24px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    padding: 0 0 4px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 980px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact__aside {
+      padding-left: 0;
+      border-left: 0;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact__note {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .contact__aside {
+      grid-template-columns: 1fr;
+    }
+
+    .contact__note {
+      grid-column: auto;
+    }
+  }
+</style>

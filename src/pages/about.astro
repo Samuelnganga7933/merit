@@ -1,0 +1,387 @@
+---
+export const prerender = true;
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { site } from "../data/site";
+import loungeImage from "../assets/images/lounge.jpg";
+
+const principles = [
+  {
+    number: "01",
+    title: "Operations should be owned",
+    text: "Administrative work needs a named owner, not a shared assumption.",
+  },
+  {
+    number: "02",
+    title: "Records should be trustworthy",
+    text: "A file should answer basic questions without a search or a phone call.",
+  },
+  {
+    number: "03",
+    title: "Process should be explainable",
+    text: "If it cannot be documented, it cannot be relied on or improved.",
+  },
+  {
+    number: "04",
+    title: "Boundaries should be explicit",
+    text: "The line between administration and legal advice is stated, not implied.",
+  },
+];
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About Merit",
+  description:
+    "Merit is an outsourced legal operations partner for UK law firms and businesses, working alongside authorised legal professionals.",
+  url: `${site.url}/about`,
+  isPartOf: { "@id": `${site.url}/#website` },
+  about: { "@id": `${site.url}/#organisation` },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "About", item: `${site.url}/about` },
+  ],
+};
+---
+
+<BaseLayout
+  title="About"
+  description="Merit is an outsourced legal operations partner for UK law firms and businesses: an operating function that works alongside authorised legal professionals."
+  jsonLd={[pageSchema, breadcrumbSchema]}
+>
+  <PageHero
+    eyebrow="About Merit"
+    title="An operations partner for legal teams."
+    lead="Merit gives law firms and businesses a reliable operational function — the ownership, records and process that let legal work move without administrative drag."
+    image={loungeImage}
+    imageAlt="A calm office breakout area with soft seating, timber joinery and natural light."
+    imageCaption="A calm, organised environment is not a luxury. It is an operating condition."
+    number="01"
+    breadcrumbs={[{ label: "About" }]}
+  />
+
+  <section class="section section--white about-intro">
+    <div class="wrap">
+      <div class="about-intro__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Why Merit</p>
+          <h2 data-reveal>Legal work deserves an operation built around it.</h2>
+          <div class="prose about-intro__copy" data-reveal>
+            <p>
+              Legal teams are judged on judgement. They are supported — or
+              slowed — by administration. A missing document, an unclear owner
+              or a status that cannot be answered creates friction that
+              compounds.
+            </p>
+            <p>
+              Merit was built to own that layer. Not to advise, not to replace
+              the legal team, but to give the operational work a defined
+              function with named ownership and a reliable rhythm.
+            </p>
+          </div>
+        </div>
+
+        <aside class="about-intro__panel" data-reveal>
+          <p class="mono-label">Merit at a glance</p>
+          <dl class="meta-list">
+            <div>
+              <dt>Focus</dt>
+              <dd>Outsourced legal operations</dd>
+            </div>
+            <div>
+              <dt>Clients</dt>
+              <dd>Law firms and businesses</dd>
+            </div>
+            <div>
+              <dt>Coverage</dt>
+              <dd>United Kingdom</dd>
+            </div>
+            <div>
+              <dt>Model</dt>
+              <dd>Managed, embedded or project-based</dd>
+            </div>
+            <div>
+              <dt>Not</dt>
+              <dd>A law firm or legal adviser</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft beliefs">
+    <div class="wrap">
+      <div class="beliefs__head">
+        <p class="eyebrow" data-reveal>What we believe</p>
+        <h2 data-reveal>Four beliefs that shape the operating model.</h2>
+      </div>
+      <div class="beliefs__grid" data-reveal-group>
+        {
+          principles.map((principle) => (
+            <article class="beliefs__item" data-reveal>
+              <span class="num">{principle.number}</span>
+              <h3>{principle.title}</h3>
+              <p>{principle.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section name-section">
+    <div class="wrap">
+      <div class="name-section__grid">
+        <p class="eyebrow" data-reveal>The name</p>
+        <div>
+          <p class="name-section__statement" data-reveal>
+            Merit is the quality of deserving consideration. We take it as a
+            standard: work that earns its place.
+          </p>
+          <p class="prose" data-reveal>
+            That standard is practical, not decorative. It means the work is
+            scoped honestly, the process is documented, the reporting is useful
+            and the boundary with legal advice is respected.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark section about-boundary">
+    <div class="wrap">
+      <div class="about-boundary__grid">
+        <div>
+          <p class="eyebrow eyebrow--light" data-reveal>Professional boundaries</p>
+          <h2 data-reveal>An operations partner, not a law firm.</h2>
+          <p class="prose" data-reveal>
+            Merit is not regulated by the Solicitors Regulation Authority and
+            does not provide legal advice, legal representation or reserved
+            legal activities. We work alongside authorised legal professionals;
+            legal judgement, advice and advocacy remain with them.
+          </p>
+          <a class="link link--light about-boundary__link" href="/how-we-work">
+            How we work
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+            </svg>
+          </a>
+        </div>
+        <div class="about-boundary__list" data-reveal>
+          <p class="mono-label">What that means in practice</p>
+          <ul class="check-list check-list--dark">
+            <li>Legal judgement stays with the authorised professional.</li>
+            <li>Merit owns the administrative process around the work.</li>
+            <li>Scope and boundaries are documented before work starts.</li>
+            <li>The operating model supports the team without replacing it.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Start a conversation"
+    title="A more organised legal operation starts here."
+    text="Tell us what is creating friction — a growing matter load, documents that are hard to control, a system that does not fit, or a process that depends on memory."
+    action="Discuss your requirements"
+    secondary={{ label: "Explore services", href: "/services" }}
+  />
+</BaseLayout>
+
+<style>
+  .about-intro__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: start;
+  }
+
+  .about-intro h2 {
+    margin-top: 22px;
+    max-width: 15ch;
+  }
+
+  .about-intro__copy {
+    margin-top: 28px;
+    max-width: 52ch;
+  }
+
+  .about-intro__panel {
+    padding: 26px clamp(22px, 3vw, 34px) 30px;
+    background: var(--bg);
+    border-top: 2px solid var(--brass);
+  }
+
+  .about-intro__panel > .mono-label {
+    margin-bottom: 14px;
+    color: var(--brass-ink);
+  }
+
+  .about-intro__panel .meta-list {
+    border-top: 0;
+  }
+
+  .about-intro__panel .meta-list > div {
+    grid-template-columns: 6.5rem 1fr;
+    gap: 14px;
+  }
+
+  .beliefs__head h2 {
+    margin-top: 22px;
+    max-width: 18ch;
+  }
+
+  .beliefs__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .beliefs__item {
+    padding: 22px 28px 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .beliefs__item + .beliefs__item {
+    padding-left: 28px;
+    border-left: 1px solid var(--line);
+  }
+
+  .beliefs__item .num {
+    display: block;
+    margin-bottom: clamp(34px, 4vw, 52px);
+    font-size: 0.68rem;
+  }
+
+  .beliefs__item h3 {
+    font-size: clamp(1.08rem, 1.35vw, 1.22rem);
+    max-width: 18ch;
+  }
+
+  .beliefs__item p {
+    margin-top: 9px;
+    color: var(--muted-text);
+    font-size: 0.84rem;
+    line-height: 1.58;
+  }
+
+  .name-section {
+    background: var(--bg);
+  }
+
+  .name-section__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.28fr) minmax(0, 1.72fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .name-section__statement {
+    max-width: 26ch;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.4vw, 3.15rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .name-section__grid .prose {
+    margin-top: 28px;
+    max-width: 54ch;
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+
+  .about-boundary__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: start;
+  }
+
+  .about-boundary h2 {
+    margin-top: 22px;
+    max-width: 14ch;
+  }
+
+  .about-boundary .prose {
+    margin-top: 26px;
+    max-width: 46ch;
+    color: var(--sage-light);
+  }
+
+  .about-boundary__link {
+    margin-top: 26px;
+  }
+
+  .about-boundary__list {
+    padding-top: 8px;
+  }
+
+  .about-boundary__list .mono-label {
+    margin-bottom: 12px;
+    color: var(--brass-light);
+  }
+
+  @media (max-width: 980px) {
+    .about-intro__grid,
+    .about-boundary__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-intro__panel {
+      max-width: 34rem;
+    }
+
+    .beliefs__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .beliefs__item:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .beliefs__item:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+
+    .name-section__grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .beliefs__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .beliefs__item,
+    .beliefs__item + .beliefs__item,
+    .beliefs__item:nth-child(3) {
+      padding: 22px 0 26px;
+      border-left: 0;
+    }
+
+    .beliefs__item:nth-child(n + 2) {
+      border-top: 1px solid var(--line);
+    }
+
+    .beliefs__item .num {
+      margin-bottom: 16px;
+    }
+  }
+</style>

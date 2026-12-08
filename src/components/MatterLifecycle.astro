@@ -1,0 +1,167 @@
+---
+const stages = [
+  {
+    number: "01",
+    title: "Intake",
+    text: "Instructions are logged with a clear reference, owner and next action.",
+  },
+  {
+    number: "02",
+    title: "Matter opening",
+    text: "Parties, scope and records are set up to one consistent standard.",
+  },
+  {
+    number: "03",
+    title: "Document collection",
+    text: "Files are gathered, named, indexed and stored where the team expects them.",
+  },
+  {
+    number: "04",
+    title: "Action tracking",
+    text: "Tasks, dates and dependencies stay current and visible.",
+  },
+  {
+    number: "05",
+    title: "Progress monitoring",
+    text: "Status is reviewed, gaps are identified and exceptions are surfaced early.",
+  },
+  {
+    number: "06",
+    title: "Reporting",
+    text: "Fee earners and clients receive a reliable view of where the matter stands.",
+  },
+  {
+    number: "07",
+    title: "Closure",
+    text: "Files are reconciled, archived and remain retrievable when needed.",
+  },
+];
+---
+
+<div class="lifecycle" data-reveal>
+  <div class="lifecycle__head">
+    <span>Matter lifecycle</span>
+    <span>Seven stages</span>
+  </div>
+  <ol>
+    {
+      stages.map((stage) => (
+        <li>
+          <span class="lifecycle__num">{stage.number}</span>
+          <span class="lifecycle__tick" aria-hidden="true" />
+          <div class="lifecycle__body">
+            <h3>{stage.title}</h3>
+            <p>{stage.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .lifecycle {
+    padding-top: 6px;
+  }
+
+  .lifecycle__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(247, 248, 246, 0.18);
+    color: var(--brass-light);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .lifecycle ol {
+    position: relative;
+    display: grid;
+  }
+
+  .lifecycle li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(247, 248, 246, 0.12);
+  }
+
+  .lifecycle li::before {
+    content: "";
+    position: absolute;
+    left: 1.95rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(247, 248, 246, 0.14);
+  }
+
+  .lifecycle__num {
+    position: relative;
+    z-index: 1;
+    padding-top: 2px;
+    color: var(--brass-light);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  .lifecycle__tick {
+    position: absolute;
+    left: 1.55rem;
+    top: 24px;
+    width: 9px;
+    height: 9px;
+    background: var(--teal);
+    border: 1px solid rgba(201, 177, 139, 0.7);
+    z-index: 2;
+  }
+
+  .lifecycle__body {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.5fr) 1fr;
+    gap: 18px;
+    align-items: baseline;
+    padding-left: 14px;
+  }
+
+  .lifecycle h3 {
+    color: #f4f5f1;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .lifecycle p {
+    color: var(--sage);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 620px) {
+    .lifecycle__body {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .lifecycle li {
+      grid-template-columns: 2.2rem 1fr;
+      padding: 16px 0;
+    }
+
+    .lifecycle li::before {
+      left: 1.62rem;
+    }
+
+    .lifecycle__tick {
+      left: 1.22rem;
+      top: 21px;
+    }
+  }
+</style>

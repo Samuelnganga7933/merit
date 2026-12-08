@@ -1,0 +1,59 @@
+---
+import { services } from "../data/site";
+
+interface Props {
+  current: string;
+  slugs: string[];
+}
+
+const { current, slugs } = Astro.props;
+const items = slugs
+  .map((slug) => services.find((service) => service.slug === slug))
+  .filter((service): service is NonNullable<typeof service> => Boolean(service) && service?.slug !== current);
+---
+
+<section class="section--tight related-section">
+  <div class="wrap">
+    <div class="related-head">
+      <p class="eyebrow">Related services</p>
+      <a class="link" href="/services">
+        All services
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+        </svg>
+      </a>
+    </div>
+    <div class="related">
+      {
+        items.map((service) => (
+          <a class="related__item" href={`/services/${service.slug}`}>
+            <span class="num">{service.number}</span>
+            <h3>{service.title}</h3>
+            <p>{service.short}</p>
+            <span class="link">
+              Explore
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .related-section {
+    background: var(--white);
+    border-top: 1px solid var(--line);
+  }
+
+  .related-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 34px;
+  }
+</style>

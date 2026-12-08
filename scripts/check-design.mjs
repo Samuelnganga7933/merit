@@ -1,0 +1,11 @@
+import puppeteer from "puppeteer-core";
+const browser = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new" });
+const page = await browser.newPage();
+await page.setViewport({ width: 1440, height: 900 });
+await page.goto("http://127.0.0.1:4321/", { waitUntil: "networkidle0" });
+const h1 = await page.evaluate(() => document.querySelector("h1")?.textContent);
+const heroEyebrow = page.evaluate(() => document.querySelector(".eyebrow")?.textContent);
+const h2 = page.evaluate(() => document.querySelector("h2")?.textContent);
+console.log({h1, heroEyebrow, h2});
+await page.screenshot({ path: "/tmp/home-design.png" });
+await browser.close();

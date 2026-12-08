@@ -1,0 +1,73 @@
+---
+export const prerender = true;
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import { site } from "../../data/site";
+---
+
+<BaseLayout
+  title="Enquiry received"
+  description="Thank you. Your enquiry has been received by Merit."
+  noindex
+>
+  <section class="thanks">
+    <div class="wrap">
+      <div class="thanks__inner">
+        <p class="eyebrow">Enquiry received</p>
+        <h1>Thank you. Your enquiry is with us.</h1>
+        <p class="lead">
+          We will review your enquiry and reply by email. Please do not send
+          confidential or privileged documents until we have agreed how they
+          should be handled.
+        </p>
+        <div class="thanks__actions">
+          <Button href="/">Return home</Button>
+          <a class="link" href="/services">Explore services</a>
+        </div>
+        <p class="thanks__email small">
+          If you need to add something, email
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    padding: clamp(80px, 12vw, 170px) 0 clamp(90px, 12vw, 180px);
+  }
+
+  .thanks__inner {
+    max-width: 760px;
+  }
+
+  .thanks h1 {
+    margin-top: 22px;
+    max-width: 15ch;
+  }
+
+  .thanks .lead {
+    margin-top: 28px;
+    max-width: 52ch;
+  }
+
+  .thanks__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 30px;
+    margin-top: 36px;
+  }
+
+  .thanks__email {
+    margin-top: 42px;
+    color: var(--muted-text);
+  }
+
+  .thanks__email a {
+    color: var(--teal);
+    border-bottom: 1px solid var(--line-strong);
+  }
+</style>

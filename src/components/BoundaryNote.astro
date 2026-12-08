@@ -1,0 +1,17 @@
+---
+interface Props {
+  title?: string;
+}
+
+const {
+  title = "How we work within professional boundaries",
+} = Astro.props;
+---
+
+<div class="note boundary-note" data-reveal>
+  <p class="mono-label" style="margin-bottom: 12px; color: var(--brass-ink)">Boundary</p>
+  <h3>{title}</h3>
+  <p>
+    <slot />
+  </p>
+</div>

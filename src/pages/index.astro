@@ -1,0 +1,1160 @@
+---
+export const prerender = true;
+
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import CtaBand from "../components/CtaBand.astro";
+import MatterLifecycle from "../components/MatterLifecycle.astro";
+import TechStack from "../components/TechStack.astro";
+import { services, site } from "../data/site";
+
+import heroImage from "../assets/images/hero-corridor.jpg";
+import corridorImage from "../assets/images/corridor.jpg";
+import deskImage from "../assets/images/desk-window.jpg";
+
+const homeServices = services;
+
+const challenges = [
+  {
+    number: "01",
+    title: "Matter administration",
+    text: "Intake, opening, records and file structure held to one consistent standard.",
+  },
+  {
+    number: "02",
+    title: "Document control",
+    text: "Versions, naming, completeness and access kept in order.",
+  },
+  {
+    number: "03",
+    title: "Case progression",
+    text: "Actions, dependencies and next steps tracked through to completion.",
+  },
+  {
+    number: "04",
+    title: "Client communication",
+    text: "Planned administrative updates rather than ad hoc chasing.",
+  },
+  {
+    number: "05",
+    title: "Deadlines and actions",
+    text: "Diaries, reminders and outstanding items kept current.",
+  },
+  {
+    number: "06",
+    title: "Commercial administration",
+    text: "Billing, invoices and matter costs administered without gaps.",
+  },
+  {
+    number: "07",
+    title: "Systems and workflows",
+    text: "Tools configured around the way the team actually works.",
+  },
+  {
+    number: "08",
+    title: "Reporting",
+    text: "A reliable view of status, volume and open actions.",
+  },
+];
+
+const workStages = [
+  {
+    number: "01",
+    title: "Understand",
+    text: "We map how work arrives, who owns it now and where the operational gaps sit.",
+  },
+  {
+    number: "02",
+    title: "Structure",
+    text: "Responsibilities, records, workflows and reporting are agreed and documented.",
+  },
+  {
+    number: "03",
+    title: "Manage",
+    text: "Merit runs the agreed work with named owners, clear escalation and consistent administration.",
+  },
+  {
+    number: "04",
+    title: "Report & improve",
+    text: "Progress is reviewed against the agreed scope, and processes are refined as the work evolves.",
+  },
+];
+
+const engagementModels = [
+  {
+    number: "01",
+    title: "Managed Legal Operations",
+    text: "Ongoing ownership of an agreed operational function, with a named team, documented processes and regular reporting.",
+  },
+  {
+    number: "02",
+    title: "Dedicated Operational Support",
+    text: "Additional operational capacity embedded in your team for a defined area of work or period of demand.",
+  },
+  {
+    number: "03",
+    title: "Projects & Implementation",
+    text: "A defined piece of work: process design, system configuration, document remediation or operational transition.",
+  },
+];
+---
+
+<BaseLayout
+  title={site.tagline}
+  description="Merit is your outsourced legal operations department. Structured case management, contract and document operations, commercial administration and legal technology support for UK law firms and businesses."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Outsourced legal operations · United Kingdom</p>
+          <h1 class="hero__title">
+            Your legal<br />operations<br />department<span aria-hidden="true">.</span>
+          </h1>
+          <p class="lead hero__lead">
+            We help law firms and businesses manage the operational work behind
+            legal services — from matter administration and document workflows
+            to commercial support and technology.
+          </p>
+          <div class="btn-row hero__actions">
+            <Button href="/contact">Discuss your requirements</Button>
+            <a class="link" href="/services">
+              Explore our services
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </a>
+          </div>
+          <p class="hero__note">
+            Merit is not a law firm. We operate alongside authorised legal
+            professionals.
+          </p>
+        </div>
+
+        <figure class="hero__media" data-reveal style="--reveal-delay: 140ms">
+          <div class="hero__media-top">
+            <span>Operations, managed</span>
+            <span>01 / 04</span>
+          </div>
+          <div class="hero__frame">
+            <Picture
+              src={heroImage}
+              formats={["avif", "webp"]}
+              widths={[640, 960, 1280, 1800, 2400]}
+              sizes="(max-width: 1000px) 100vw, 38vw"
+              alt="A quiet, contemporary office corridor with glass-fronted rooms and warm pendant lighting."
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption class="figcaption">
+            <span aria-hidden="true">—</span>
+            <span>A managed operating rhythm for the work behind legal services.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white audience" id="who-we-support">
+    <div class="wrap">
+      <div class="audience__head">
+        <p class="eyebrow" data-reveal>Who we support</p>
+        <div class="audience__head-grid">
+          <h2 data-reveal>Two organisations.<br />One operational discipline.</h2>
+          <p class="lead" data-reveal>
+            Whether you are building capacity inside a law firm or bringing
+            structure to a business’s legal affairs, the work is the same:
+            clear ownership, reliable records and visible progress.
+          </p>
+        </div>
+      </div>
+
+      <div class="audience__grid" data-reveal-group>
+        <article class="audience__card">
+          <div class="figure audience__figure audience__figure--tall" data-reveal>
+            <Picture
+              src={corridorImage}
+              formats={["avif", "webp"]}
+              widths={[560, 840, 1200]}
+              sizes="(max-width: 860px) 100vw, 46vw"
+              alt="Glass-walled meeting rooms along a calm, contemporary office corridor."
+              loading="lazy"
+            />
+          </div>
+          <div class="audience__body" data-reveal>
+            <p class="mono-label">01 / Law firms</p>
+            <h3>An extension of your team.</h3>
+            <p>
+              Operational support that helps legal teams manage matters,
+              documentation, workflows and the day-to-day administration that
+              competes with legal work.
+            </p>
+            <a class="link" href="/services/law-firm-support">
+              Law firm support
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="audience__card audience__card--offset">
+          <div class="figure audience__figure" data-reveal>
+            <Picture
+              src={deskImage}
+              formats={["avif", "webp"]}
+              widths={[560, 840, 1200]}
+              sizes="(max-width: 860px) 100vw, 46vw"
+              alt="A bright meeting ledge beside a full-height window, with a laptop and a plant."
+              loading="lazy"
+            />
+          </div>
+          <div class="audience__body" data-reveal>
+            <p class="mono-label">02 / Businesses</p>
+            <h3>Structure around your legal affairs.</h3>
+            <p>
+              Structured support for contracts, claims administration,
+              commercial documentation and coordination with your external
+              legal advisers.
+            </p>
+            <a class="link" href="/services/business-legal-operations">
+              Business legal operations
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section challenge">
+    <div class="wrap">
+      <div class="challenge__grid">
+        <div class="challenge__intro">
+          <p class="eyebrow" data-reveal>The operational challenge</p>
+          <h2 data-reveal>The work behind the legal work.</h2>
+          <p class="prose" data-reveal>
+            A legal service is more than advice. It depends on instructions
+            being captured, documents being findable, deadlines being met and
+            clients knowing what happens next. When that work has no clear
+            owner, risk accumulates quietly.
+          </p>
+          <p class="challenge__statement" data-reveal>
+            Operational ownership.<br />Defined process.<br />Visible progress.
+          </p>
+        </div>
+
+        <div class="challenge__list" data-reveal-group>
+          {
+            challenges.map((item) => (
+              <div class="challenge__item" data-reveal>
+                <span class="num">{item.number}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white services" id="services">
+    <div class="wrap">
+      <div class="services__grid">
+        <div class="services__intro">
+          <p class="eyebrow" data-reveal>Services</p>
+          <h2 data-reveal>Eight services. One operating model.</h2>
+          <p class="prose" data-reveal>
+            Each service can stand alone. Together they give an organisation a
+            single, coordinated operational function across matters, documents,
+            money, systems and process.
+          </p>
+          <div class="services__all">
+            <Button href="/services" variant="ghost">All services</Button>
+          </div>
+        </div>
+
+        <div class="services__list" data-reveal-group>
+          {
+            homeServices.map((service) => (
+              <a class="service-row" href={`/services/${service.slug}`} data-reveal>
+                <span class="num">{service.number}</span>
+                <span class="service-row__title">{service.title}</span>
+                <span class="service-row__desc">{service.short}</span>
+                <svg class="service-row__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+                </svg>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark section matter">
+    <div class="wrap">
+      <div class="matter__grid">
+        <div class="matter__intro">
+          <p class="eyebrow eyebrow--light" data-reveal>Featured capability</p>
+          <h2 data-reveal>Every matter deserves a well-managed process.</h2>
+          <p class="prose" data-reveal>
+            Good case management is not a single action. It is a series of
+            small, consistent decisions about who owns what, where the file is
+            and what happens next. Merit gives each stage a defined purpose, a
+            clear record and an accountable next step.
+          </p>
+          <a class="link link--light matter__link" href="/services/legal-operations-case-management">
+            Legal operations &amp; case management
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+            </svg>
+          </a>
+          <div class="matter__note" data-reveal>
+            <p class="mono-label">Division of responsibility</p>
+            <p>
+              Administrative ownership sits with Merit. Legal judgement, advice
+              and representation remain with the firm.
+            </p>
+          </div>
+        </div>
+        <MatterLifecycle />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft technology">
+    <div class="wrap">
+      <div class="technology__grid">
+        <div class="technology__intro">
+          <p class="eyebrow" data-reveal>Technology</p>
+          <h2 data-reveal>Technology that supports the way legal teams actually work.</h2>
+          <p class="prose" data-reveal>
+            Tools only help when they fit the process around them. We configure,
+            connect and support the systems your team already uses — and
+            document how the work flows through them.
+          </p>
+          <p class="prose" data-reveal>
+            That can mean practice-management configuration, document
+            management, Microsoft 365 and SharePoint, integrations, workflow
+            automation or day-to-day technical support.
+          </p>
+          <a class="link technology__link" href="/services/legal-technology-it-support">
+            Legal technology &amp; IT support
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+            </svg>
+          </a>
+        </div>
+        <TechStack />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white work">
+    <div class="wrap">
+      <div class="work__head">
+        <div>
+          <p class="eyebrow" data-reveal>How we work</p>
+          <h2 data-reveal>A controlled start.<br />A steady rhythm.</h2>
+        </div>
+        <div class="work__head-aside" data-reveal>
+          <p class="prose">
+            We do not arrive with a fixed package. We start by understanding the
+            work, then build an operating arrangement that fits it — with
+            responsibilities agreed in writing.
+          </p>
+          <a class="link" href="/how-we-work">
+            The engagement journey
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <ol class="work__steps" data-reveal-group>
+        {
+          workStages.map((stage) => (
+            <li data-reveal>
+              <span class="work__num">{stage.number}</span>
+              <h3>{stage.title}</h3>
+              <p>{stage.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft engagement" id="engagement">
+    <div class="wrap">
+      <div class="engagement__head">
+        <div class="engagement__head-main">
+          <p class="eyebrow" data-reveal>Engagement</p>
+          <h2 data-reveal>Three ways to work with Merit.</h2>
+        </div>
+        <p class="lead" data-reveal>
+          The right structure depends on the work, the risk and how much
+          operational responsibility you want to retain.
+        </p>
+      </div>
+
+      <div class="engagement__grid" data-reveal-group>
+        {
+          engagementModels.map((model) => (
+            <article class="engagement__item" data-reveal>
+              <span class="num">{model.number}</span>
+              <h3>{model.title}</h3>
+              <p>{model.text}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="engagement__note" data-reveal>
+        Engagements are scoped in writing after an operational assessment. Fees
+        reflect the agreed scope; no standard package is assumed.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Start a conversation"
+    title="Let’s build a more organised legal operation."
+    text="Tell us what is creating friction — a growing matter load, documents that are hard to control, a system that does not fit, or a process that depends on memory. We will tell you how we can help."
+    action="Discuss your requirements"
+    secondary={{ label: "How we work", href: "/how-we-work" }}
+  />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-top: clamp(44px, 6vw, 88px);
+    padding-bottom: clamp(58px, 7vw, 104px);
+    background: var(--bg);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: clamp(38px, 6.5vw, 100px);
+    align-items: end;
+  }
+
+  .hero__title {
+    margin-top: clamp(26px, 3.4vw, 44px);
+    font-size: clamp(3.15rem, 6.4vw, 6.15rem);
+    line-height: 0.95;
+    letter-spacing: -0.058em;
+    max-width: 12ch;
+  }
+
+  .hero__title span {
+    color: var(--brass);
+  }
+
+  .hero__lead {
+    margin-top: clamp(28px, 3.2vw, 42px);
+    max-width: 49ch;
+    font-size: clamp(1.07rem, 1.02rem + 0.22vw, 1.24rem);
+  }
+
+  .hero__actions {
+    margin-top: clamp(30px, 3.4vw, 42px);
+  }
+
+  .hero__note {
+    margin-top: 34px;
+    padding-top: 18px;
+    max-width: 44ch;
+    border-top: 1px solid var(--line);
+    color: var(--muted-text);
+    font-size: 0.76rem;
+    line-height: 1.55;
+  }
+
+  .hero__media {
+    width: 100%;
+    max-width: 30rem;
+    justify-self: end;
+  }
+
+  .hero__media-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 12px;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 12px;
+    color: var(--muted-text);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .hero__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--soft-deep);
+  }
+
+  .hero__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% center;
+    filter: saturate(0.82) contrast(1.03);
+    transition: transform 1.4s var(--ease-out);
+  }
+
+  .hero__frame:hover :global(img) {
+    transform: scale(1.018);
+  }
+
+  .hero__media .figcaption {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    margin-top: 12px;
+  }
+
+  .audience__head {
+    display: grid;
+    gap: 24px;
+    margin-bottom: clamp(46px, 6vw, 84px);
+  }
+
+  .audience__head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(28px, 6vw, 96px);
+    align-items: end;
+  }
+
+  .audience__head-grid .lead {
+    max-width: 48ch;
+  }
+
+  .audience__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(34px, 6vw, 90px);
+    align-items: start;
+  }
+
+  .audience__card--offset {
+    margin-top: clamp(40px, 7vw, 104px);
+  }
+
+  .audience__figure {
+    aspect-ratio: 4 / 3;
+  }
+
+  .audience__figure--tall {
+    aspect-ratio: 4 / 5;
+  }
+
+  .audience__body {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .audience__body h3 {
+    margin-top: 14px;
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    letter-spacing: -0.035em;
+  }
+
+  .audience__body > p:not(.mono-label) {
+    margin: 12px 0 22px;
+    max-width: 42ch;
+    color: var(--body);
+    font-size: 0.94rem;
+    line-height: 1.66;
+  }
+
+  .challenge {
+    background: var(--bg);
+  }
+
+  .challenge__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: start;
+  }
+
+  .challenge__intro {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+
+  .challenge__intro h2 {
+    margin-top: 22px;
+    max-width: 12ch;
+  }
+
+  .challenge__intro .prose {
+    margin-top: 28px;
+    max-width: 43ch;
+  }
+
+  .challenge__statement {
+    margin-top: clamp(36px, 4vw, 54px);
+    padding-top: 18px;
+    border-top: 1px solid var(--line-strong);
+    color: var(--teal-2);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+  }
+
+  .challenge__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .challenge__item {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 12px;
+    padding: 24px 26px 26px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .challenge__item:nth-child(2n) {
+    padding-left: 26px;
+    padding-right: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .challenge__item .num {
+    padding-top: 2px;
+    font-size: 0.68rem;
+  }
+
+  .challenge__item h3 {
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .challenge__item p {
+    margin-top: 7px;
+    color: var(--muted-text);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .services__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: start;
+  }
+
+  .services__intro {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+
+  .services__intro h2 {
+    margin-top: 22px;
+    max-width: 11ch;
+  }
+
+  .services__intro .prose {
+    margin-top: 26px;
+    max-width: 35ch;
+    font-size: 0.96rem;
+    line-height: 1.68;
+  }
+
+  .services__all {
+    margin-top: 30px;
+  }
+
+  .services__list {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .service-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1.05fr) minmax(0, 1.1fr) 22px;
+    gap: clamp(12px, 2vw, 28px);
+    align-items: start;
+    padding: 22px 0 24px;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.3s var(--ease), padding 0.3s var(--ease);
+  }
+
+  .service-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--brass);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .service-row:hover {
+    background: var(--bg);
+    padding-left: 14px;
+    padding-right: 10px;
+  }
+
+  .service-row:hover::before {
+    transform: scaleY(1);
+  }
+
+  .service-row .num {
+    padding-top: 3px;
+    font-size: 0.7rem;
+  }
+
+  .service-row__title {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.08rem, 1.4vw, 1.32rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    max-width: 22ch;
+  }
+
+  .service-row__desc {
+    padding-top: 3px;
+    color: var(--muted-text);
+    font-size: 0.83rem;
+    line-height: 1.55;
+  }
+
+  .service-row__arrow {
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
+    color: var(--teal);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .service-row:hover .service-row__arrow {
+    transform: translateX(4px);
+  }
+
+  .matter__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(44px, 7vw, 110px);
+    align-items: start;
+  }
+
+  .matter__intro h2 {
+    margin-top: 22px;
+    max-width: 15ch;
+    color: #f4f5f1;
+  }
+
+  .matter__intro .prose {
+    margin-top: 28px;
+    max-width: 43ch;
+    color: var(--sage-light);
+  }
+
+  .matter__link {
+    margin-top: 28px;
+  }
+
+  .matter__note {
+    margin-top: clamp(38px, 4.5vw, 58px);
+    padding-top: 18px;
+    border-top: 1px solid rgba(247, 248, 246, 0.16);
+  }
+
+  .matter__note .mono-label {
+    color: var(--brass-light);
+    margin-bottom: 10px;
+  }
+
+  .matter__note p:last-child {
+    max-width: 35ch;
+    color: var(--sage);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .technology__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(44px, 7vw, 110px);
+    align-items: center;
+  }
+
+  .technology__intro h2 {
+    margin-top: 22px;
+    max-width: 15ch;
+  }
+
+  .technology__intro .prose {
+    margin-top: 24px;
+    max-width: 44ch;
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .technology__link {
+    margin-top: 28px;
+  }
+
+  .work__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 6vw, 100px);
+    align-items: end;
+    margin-bottom: clamp(46px, 6vw, 78px);
+  }
+
+  .work__head h2 {
+    margin-top: 22px;
+  }
+
+  .work__head-aside {
+    max-width: 42ch;
+    justify-self: end;
+  }
+
+  .work__head-aside .prose {
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+
+  .work__head-aside .link {
+    margin-top: 22px;
+  }
+
+  .work__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .work__steps li {
+    padding: 24px 28px 8px 0;
+  }
+
+  .work__steps li + li {
+    padding-left: 28px;
+    border-left: 1px solid var(--line);
+  }
+
+  .work__num {
+    display: block;
+    margin-bottom: clamp(36px, 4vw, 56px);
+    color: var(--brass-ink);
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work__steps h3 {
+    font-size: clamp(1.15rem, 1.5vw, 1.32rem);
+  }
+
+  .work__steps p {
+    margin-top: 10px;
+    color: var(--muted-text);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .engagement__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+    gap: clamp(28px, 6vw, 100px);
+    align-items: end;
+    margin-bottom: clamp(42px, 5vw, 68px);
+  }
+
+  .engagement__head-main h2 {
+    max-width: 14ch;
+    margin-top: 22px;
+  }
+
+  .engagement__head .lead {
+    max-width: 40ch;
+    padding-bottom: 0.2rem;
+  }
+
+  .engagement__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .engagement__item {
+    padding: 24px 34px 34px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .engagement__item + .engagement__item {
+    padding-left: 34px;
+    border-left: 1px solid var(--line);
+  }
+
+  .engagement__item .num {
+    display: block;
+    margin-bottom: clamp(38px, 5vw, 64px);
+    font-size: 0.7rem;
+  }
+
+  .engagement__item h3 {
+    max-width: 15ch;
+    font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+    letter-spacing: -0.032em;
+  }
+
+  .engagement__item p {
+    margin-top: 12px;
+    max-width: 34ch;
+    color: var(--muted-text);
+    font-size: 0.87rem;
+    line-height: 1.62;
+  }
+
+  .engagement__note {
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted-text);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    max-width: 72ch;
+  }
+
+  @media (max-width: 1000px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    .hero__media {
+      justify-self: start;
+      max-width: 34rem;
+    }
+
+    .hero__frame {
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero__frame :global(img) {
+      object-position: 58% 58%;
+    }
+
+    .challenge__grid,
+    .services__grid,
+    .matter__grid,
+    .technology__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .challenge__intro,
+    .services__intro {
+      position: static;
+    }
+
+    .challenge__intro .prose,
+    .services__intro .prose {
+      max-width: 54ch;
+    }
+
+    .technology__grid {
+      align-items: start;
+    }
+
+    .technology__intro .prose {
+      max-width: 56ch;
+    }
+
+    .work__steps {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .work__steps li:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .work__steps li:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+
+    .engagement__head {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 22px;
+    }
+
+    .engagement__head-main h2,
+    .engagement__head .lead {
+      max-width: 30ch;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .audience__head-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .audience__grid {
+      grid-template-columns: 1fr;
+      gap: 52px;
+    }
+
+    .audience__card--offset {
+      margin-top: 0;
+    }
+
+    .audience__figure--tall,
+    .audience__figure {
+      aspect-ratio: 4 / 3;
+    }
+
+    .work__head {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .work__head-aside {
+      justify-self: start;
+    }
+
+    .engagement__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .engagement__item,
+    .engagement__item + .engagement__item {
+      padding: 26px 0 30px;
+      border-left: 0;
+    }
+
+    .engagement__item .num {
+      margin-bottom: 22px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .hero {
+      padding-top: 30px;
+    }
+
+    .hero__title {
+      font-size: clamp(2.95rem, 13vw, 4.1rem);
+    }
+
+    .challenge__list {
+      grid-template-columns: 1fr;
+    }
+
+    .challenge__item,
+    .challenge__item:nth-child(2n) {
+      padding: 22px 0;
+      border-left: 0;
+    }
+
+    .service-row {
+      grid-template-columns: 2.2rem 1fr 18px;
+      gap: 12px;
+      padding: 20px 0;
+    }
+
+    .service-row__title {
+      font-size: 1.08rem;
+    }
+
+    .service-row__desc {
+      grid-column: 2 / 3;
+      padding-top: 0;
+      max-width: 40ch;
+    }
+
+    .service-row__arrow {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .service-row:hover {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .work__steps {
+      grid-template-columns: 1fr;
+    }
+
+    .work__steps li,
+    .work__steps li + li,
+    .work__steps li:nth-child(3) {
+      padding: 22px 0 24px;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .work__steps li:first-child {
+      border-top: 0;
+    }
+
+    .work__num {
+      margin-bottom: 16px;
+    }
+  }
+
+/* ---- Hero entrance animation (reduced-motion safe) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    animation: heroIn 0.8s ease-out forwards;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .hero__title,
+  .hero__lead,
+  .hero__note {
+    animation: fadeSlide 0.8s ease-out forwards;
+  }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+  /* subtle pulse around the hero section */
+  .hero {
+    animation: gradientPulse 4s ease-in-out infinite;
+  }
+  @keyframes gradientPulse {
+    0%   { box-shadow: 0 0 0 0 var(--brass); }
+    50%  { box-shadow: 0 0 12px 2px var(--brass); }
+    100% { box-shadow: 0 0 0 0 var(--brass); }
+  }
+}
+/* end reduced-motion */
+</style>

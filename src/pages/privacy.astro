@@ -1,0 +1,145 @@
+---
+export const prerender = true;
+
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { site } from "../data/site";
+
+const updated = "8 December 2026";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Privacy policy",
+  description: "How Merit collects, uses and protects personal information submitted through this website.",
+  url: `${site.url}/privacy`,
+  isPartOf: { "@id": `${site.url}/#website` },
+  about: { "@id": `${site.url}/#organisation` },
+};
+---
+
+<LegalLayout
+  title="Privacy policy"
+  description="How Merit collects, uses and protects personal information submitted through this website."
+  updated={updated}
+  noteLabel="Your information"
+  noteText="We use the details you submit only to respond to your enquiry and manage the website securely. We do not sell personal information."
+  jsonLd={jsonLd}
+>
+  <h2>Who we are</h2>
+  <p>
+    This policy explains how Merit (“Merit”, “we”, “us”) handles personal
+    information collected through this website. Merit is the controller of that
+    information. You can contact us about privacy at
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+  <p>
+    This policy applies to this website. It does not replace the terms of any
+    engagement, which may contain additional data protection provisions.
+  </p>
+
+  <h2>Information we collect</h2>
+  <p>We may collect the following information when you contact us:</p>
+  <ul>
+    <li>your name, organisation, email address and telephone number;</li>
+    <li>your organisation type and the service you are interested in;</li>
+    <li>the content of your enquiry and any correspondence with us;</li>
+    <li>technical and security information needed to operate the website, such as request logs and a shortened, hashed form of your IP address.</li>
+  </ul>
+  <p>
+    Please do not send confidential, privileged or client-identifying documents
+    through the website. The enquiry form is intended for initial, high-level
+    contact only. We do not ask for special category information through this
+    website.
+  </p>
+
+  <h2>How we use information</h2>
+  <p>We use personal information to:</p>
+  <ul>
+    <li>respond to your enquiry and communicate with you about it;</li>
+    <li>understand the type of support you are looking for;</li>
+    <li>keep records of enquiries and our responses;</li>
+    <li>protect the website, prevent abuse and maintain security;</li>
+    <li>comply with legal, regulatory and professional obligations.</li>
+  </ul>
+
+  <h2>Lawful basis</h2>
+  <p>
+    We rely on our legitimate interests in responding to enquiries, running our
+    business and keeping the website secure. Where we need consent for a
+    particular use, we will ask for it separately. We may also process
+    information where necessary to comply with the law or to establish, exercise
+    or defend legal claims.
+  </p>
+
+  <h2>Cookies and analytics</h2>
+  <p>
+    This website does not currently use analytics, advertising or marketing
+    cookies. See our <a href="/cookies">cookie policy</a> for more information.
+  </p>
+
+  <h2>Who we share information with</h2>
+  <p>
+    We may share information with service providers who help us operate the
+    website and communicate with you, such as hosting and email delivery
+    providers. They are expected to process information only on our instructions
+    and under appropriate confidentiality and security obligations.
+  </p>
+  <p>
+    We may also disclose information where required by law, by a regulator or
+    court, or where necessary to protect our rights, property or safety or those
+    of others. We do not sell personal information.
+  </p>
+
+  <h2>International transfers</h2>
+  <p>
+    Some service providers may process information outside the United Kingdom.
+    Where that happens, we take steps to ensure appropriate safeguards are in
+    place, such as the UK International Data Transfer Addendum or an adequacy
+    decision.
+  </p>
+
+  <h2>Retention</h2>
+  <p>
+    We keep website enquiries for up to 12 months unless we have an ongoing
+    relationship with you or a longer period is required for legal, regulatory
+    or professional reasons. Security and request logs are kept for a limited
+    period appropriate to operating and protecting the website. Rate-limiting
+    information is held in memory and is not retained as a long-term record.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    We use access controls, encrypted transport and restricted access to protect
+    information. No system is completely secure, so please avoid sending
+    sensitive material through the website.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    Depending on your circumstances, you may have the right to access your
+    personal information, correct it, request its deletion, restrict or object to
+    its processing, or receive it in a portable format. Where processing is based
+    on consent, you may withdraw that consent at any time.
+  </p>
+  <p>
+    To exercise a right, email
+    <a href={`mailto:${site.email}`}>{site.email}</a>. We may need to verify
+    your identity before responding. You also have the right to complain to the
+    Information Commissioner's Office (ICO) at
+    <a href="https://ico.org.uk" rel="noopener noreferrer">ico.org.uk</a>. We
+    would appreciate the chance to address your concern first.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    We may update this policy from time to time. The date at the top of this page
+    shows when it was last changed.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    For any question about this policy or your personal information, email
+    <a href={`mailto:${site.email}`}>{site.email}</a> or use the
+    <a href="/contact">contact form</a>.
+  </p>
+</LegalLayout>

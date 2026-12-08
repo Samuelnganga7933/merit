@@ -1,0 +1,61 @@
+---
+interface Props {
+  tone?: "dark" | "light";
+}
+
+const { tone = "dark" } = Astro.props;
+---
+
+<a href="/" class:list={["brand", `brand--${tone}`]} aria-label="Merit — home">
+  <span class="brand__word">MERIT</span>
+  <span class="brand__dot" aria-hidden="true"></span>
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    color: var(--teal);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .brand__word {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.205em;
+    line-height: 1;
+  }
+
+  .brand__dot {
+    width: 5px;
+    height: 5px;
+    margin-bottom: 0.12rem;
+    background: var(--brass);
+    transition: background-color 0.3s var(--ease);
+  }
+
+  .brand--light {
+    color: #f4f5f1;
+  }
+
+  .brand--light .brand__dot {
+    background: var(--brass-light);
+  }
+
+  .brand:hover .brand__dot {
+    background: var(--teal-2);
+  }
+
+  .brand--light:hover .brand__dot {
+    background: var(--brass);
+  }
+
+  @media (max-width: 400px) {
+    .brand__word {
+      font-size: 1.05rem;
+    }
+  }
+</style>

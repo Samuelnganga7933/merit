@@ -1,0 +1,182 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+import Button from "../components/Button.astro";
+
+const steps = [
+  { title: "Start a conversation", lead: "Tell us what is creating friction in your legal operation." },
+  { title: "Choose a channel", lead: "How would you like to connect?" },
+  { title: "Share your details", lead: "We'll use them only to respond to your enquiry." },
+  { title: "Send your enquiry", lead: "Hit submit and we'll get back to you." },
+];
+
+const { step } = Astro.props;
+
+---
+<BaseLayout
+  title="Contact"
+  description="Start a conversation with Merit about your legal operations. Tell us what is creating friction and we will tell you how we can help."
+>
+  <section class="section section--white contact" id="enquiry">
+    <div class="wrap">
+      <div class="contact__grid">
+        <div class="contact__form-col">
+          <div class="contact__form-head">
+            <p class="eyebrow" data-reveal>Enquiry form</p>
+            <h2 data-reveal>Tell us what is creating friction.</h2>
+            <p class="small" data-reveal>
+              Fields marked <span aria-hidden="true">*</span> are required. Please
+              do not include confidential, privileged or client-identifying
+              documents.
+            </p>
+          </div>
+
+          <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
+
+          <form
+            class="form contact__form"
+            action="/api/contact"
+            method="post"
+            novalidate
+            data-contact-form
+          >
+            <input type="hidden" name="step" value={step || 1} />
+
+            <div class="contact__game">
+              {steps.map((s, i) => (
+                <div
+                  class="contact__game-step"
+                  :class="{ active: step === i + 1 }"
+                  data-step={i + 1}
+                >
+                  <h3>{s.title}</h3>
+                  <p>{s.lead}</p>
+                </div>
+              ))}
+
+              {step > steps.length && (
+                <div class="contact__game-step success">
+                  <p>Thank you. Your enquiry is with us.</p>
+                  <p>We will reply by email.</p>
+                  <Button href="/">Return home</Button>
+                </div>
+              )}
+            </div>
+
+            <div class="contact__submit">
+              <Button type="submit">Send enquiry</Button>
+              <p class="small">
+                Your details are used to respond to this enquiry. We will not
+                add you to a marketing list.
+              </p>
+            </div>
+          </form>
+
+          <noscript>
+            <p class="form-status form-status--error" style="margin-top: 24px">
+              This form works best with JavaScript enabled. You can also email
+              <a href={`mailto:${site.email}`}>{site.email}</a> directly.
+            </p>
+          </noscript>
+
+          <div class="contact-success" data-contact-success tabindex="-1" hidden>
+            <p class="eyebrow">Enquiry received</p>
+            <h2>Thank you. Your enquiry is with us.</h2>
+            <p>
+              Your reference is <strong data-contact-reference></strong>. We will
+              reply by email.
+            </p>
+            <p class="small">
+              Please do not send confidential or privileged documents until we
+              have agreed how they should be handled.
+            </p>
+            <button class="link contact-success__again" type="button" data-contact-again>
+              Send another enquiry
+            </button>
+          </div>
+        </div>
+
+        <aside class="contact__aside">
+          <div class="contact__block" data-reveal>
+            <p class="mono-label">Direct email</p>
+            <a class="contact__email" href={`mailto:${site.email}`}>{site.email}</a>
+            <p class="small">
+              Use email if you prefer not to use the form, or if you need to
+              share something that requires a different route.
+            </p>
+          </div>
+
+          <div class="contact__block" data-reveal>
+            <p class="mono-label">What to include</p>
+            <ul class="check-list contact__list">
+              <li>The work that is creating friction.</li>
+              <li>The type of organisation and team involved.</li>
+              <li>Any systems or processes already in place.</li>
+              <li>What a good outcome would look like.</li>
+            </ul>
+          </div>
+
+          <div class="note contact__note" data-reveal>
+            <p class="mono-label">Please note</p>
+            <p>
+              Do not send confidential, privileged or client-identifying
+              documents through this form. An enquiry does not create a
+              solicitor–client relationship or any professional engagement.
+            </p>
+          </div>
+
+          <div class="contact__block" data-reveal>
+            <p class="mono-label">What happens next</p>
+            <p class="small">
+              We will review your enquiry and reply by email. If the matter
+              needs a conversation, we will suggest a time and an agenda.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/contact.js";
+</script>
+
+<style>
+  .contact__game {
+    margin: 32px 0;
+  }
+
+  .contact__game-step {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .contact__game-step.active {
+    opacity: 1;
+    transform: none;
+  }
+
+  .contact__game-step:not(.active) {
+    display: none;
+  }
+
+  .contact__game-step.success {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--bg);
+    border-top: 2px solid var(--brass);
+    margin-top: 32px;
+  }
+
+  .contact__game-step.success p {
+    margin: 0 0 20px;
+  }
+
+  @media (max-width: 900px) {
+    .contact__game-step {
+      padding: 20px;
+    }
+  }
+</style>
